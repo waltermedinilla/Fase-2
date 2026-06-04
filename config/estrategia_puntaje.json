@@ -1,0 +1,88 @@
+{
+  "descripcion": "Estrategia de maximización de puntaje - Vientos sin Fronteras Fase 2",
+  "duracion_partida_seg": 900,
+
+  "bonus": [
+    {
+      "evento": "Configurar correctamente el transformador",
+      "puntos": 2,
+      "frecuencia": "Cada nuevo transformador configurado",
+      "prioridad": "Alta - hacerlo rápido al inicio y en cada falla"
+    },
+    {
+      "evento": "Activar la subestación",
+      "puntos": 1,
+      "frecuencia": "Una sola vez por partida",
+      "prioridad": "Alta - desbloquea toda la generación de energía"
+    },
+    {
+      "evento": "Generación de energía",
+      "puntos": "1 pt cada 1000 kW generados",
+      "frecuencia": "Continuo mientras aerogenerador genera",
+      "estimacion": "A 200kW/s → 1pt cada 5s → ~180pts en 15min (si siempre al 100%)",
+      "prioridad": "Máxima - depende de orientación del aerogenerador y factor de conversión"
+    },
+    {
+      "evento": "Sostener zonas iluminadas",
+      "puntos": "1 pt cada 1000 unidades de batería entregadas",
+      "frecuencia": "Continuo mientras subestación activa",
+      "estimacion": "A 10u/s y 105u/s demanda base → entrega constante si bien distribuido",
+      "prioridad": "Alta - requiere distribución eficiente y evitar picos sin control"
+    },
+    {
+      "evento": "Ciudad completamente iluminada al finalizar",
+      "puntos": 15,
+      "frecuencia": "Una sola vez al finalizar (si las 4 zonas ≥85%)",
+      "prioridad": "Máxima - usar generadores de emergencia en los últimos 30s si hace falta"
+    }
+  ],
+
+  "penalizaciones": [
+    {
+      "evento": "Transformador quemado",
+      "puntos": -5,
+      "prevencion": "Bajar factor de conversión ante ALR de pico. Monitorear consumo >90%. No olvidar subir factor cuando baje el pico."
+    },
+    {
+      "evento": "Zona sin energía (desde primera activación de subestación)",
+      "puntos": "-1 pt cada 30s por zona <85%",
+      "prevencion": "Distribución bien calibrada desde el inicio. Generadores de emergencia para picos de demanda. Alertar a Programador si falta energía."
+    },
+    {
+      "evento": "Zona no iluminada al finalizar",
+      "puntos": "-3 pts por zona",
+      "prevencion": "En los últimos 2 minutos: concentrar energía en zonas en riesgo. Reservar 1-2 generadores de emergencia para el cierre."
+    }
+  ],
+
+  "prioridades_equipo": {
+    "primer_minuto": [
+      "Panel identifica modelo de transformador → Técnico busca specs → Programador configura (+2pts)",
+      "Aerogenerador entrena ML en paralelo (no esperar al transformer)",
+      "Programador conecta ML + activa subestación (+1pt único) lo antes posible"
+    ],
+    "durante_partida": [
+      "Panel: monitorear viento (ALR 5s) + consumo transformador + alertas. Es el centro de comunicación",
+      "Aerogenerador: mantener 0° de defasaje siempre. Cada cambio de viento = reorientar inmediatamente",
+      "Programador: factor conversión 1.0 normal, bajar a 0.8 en picos. Nunca dejar quemar el transformador",
+      "Distribuidor: ajustar sliders proporcionalmente. Priorizar Lago (×2.2) en eventos. Guardar generadores para final",
+      "Técnico: estar listo para resolver alertas rápido y buscar specs de transformadores de reemplazo"
+    ],
+    "ultimos_2_minutos": [
+      "Verificar estado de las 4 zonas. Si alguna <85%: aumentar su slider o activar generador emergencia",
+      "El bonus de ciudad iluminada (+15pts) supera cualquier penalización individual: priorizarlo",
+      "Programador: mantener factor en 1.0 para maximizar generación si no hay riesgo de quema"
+    ]
+  },
+
+  "calculo_energetico_referencia": {
+    "generacion_base_kW": 200,
+    "generacion_pico_extra_kW": 150,
+    "bateria_fill_rate_por_kW": 0.005,
+    "bateria_fill_a_200kW": "10 unidades/segundo",
+    "bateria_fill_a_350kW_pico": "17.5 unidades/segundo",
+    "demanda_total_base_u_s": 105,
+    "superavit_normal_u_s": -95,
+    "nota": "Con 200kW la batería se llena más rápido (10u/s) que lo que consumen las zonas base (10.5u/s aprox si bien distribuido). En pico: 17.5u/s entrada vs demanda. Clave: no dejar que el transformador se queme."
+  }
+}

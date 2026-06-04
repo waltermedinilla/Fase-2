@@ -1,0 +1,76 @@
+{
+  "rol": "Distribuidor",
+  "monitor_idx": 0,
+  "monitor_left": 0,
+  "monitor_top": 0,
+  "server_host": "192.168.1.100",
+  "server_port": 8765,
+  "capture_interval": 0.5,
+  "hotkeys": {},
+  "regiones": [
+    {
+      "nombre": "bateria_central",
+      "tipo": "monitor",
+      "x": 60, "y": 150, "w": 100, "h": 300,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Barras verticales de la BATERÍA CENTRAL (izquierda del mapa). Indica nivel de energía disponible (0-100 unidades)."
+    },
+    {
+      "nombre": "generadores_emergencia",
+      "tipo": "monitor",
+      "x": 170, "y": 150, "w": 90, "h": 300,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "3 generadores de emergencia (GEN 1, GEN 2, GEN 3) como iconos amarillos. Monitorear cuántos quedan disponibles."
+    },
+    {
+      "nombre": "mapa_zonas",
+      "tipo": "monitor",
+      "x": 260, "y": 80, "w": 860, "h": 580,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Mapa de la ciudad con las 4 zonas: OESTE (izquierda), ESTE (derecha), CENTRO (centro), LAGO (sur, zona verde con lago). El color de las zonas indica su estado: iluminado/apagado."
+    },
+    {
+      "nombre": "zona_centro_estado",
+      "tipo": "trigger",
+      "x": 1120, "y": 150, "w": 20, "h": 20,
+      "trigger_type": "color",
+      "color_target": [200, 50, 50],
+      "cooldown_ms": 2000,
+      "send_to_central": true,
+      "nota": "Punto rojo '×' junto a ZONA CENTRO. Rojo = zona crítica. Ajustar coords al indicador real."
+    },
+    {
+      "nombre": "zona_este_estado",
+      "tipo": "trigger",
+      "x": 1120, "y": 260, "w": 20, "h": 20,
+      "trigger_type": "color",
+      "color_target": [200, 50, 50],
+      "cooldown_ms": 2000,
+      "send_to_central": true,
+      "nota": "Punto rojo '×' junto a ZONA ESTE."
+    },
+    {
+      "nombre": "zona_oeste_estado",
+      "tipo": "trigger",
+      "x": 1120, "y": 370, "w": 20, "h": 20,
+      "trigger_type": "color",
+      "color_target": [200, 50, 50],
+      "cooldown_ms": 2000,
+      "send_to_central": true,
+      "nota": "Punto rojo '×' junto a ZONA OESTE."
+    },
+    {
+      "nombre": "zona_lago_estado",
+      "tipo": "trigger",
+      "x": 1120, "y": 480, "w": 20, "h": 20,
+      "trigger_type": "color",
+      "color_target": [200, 50, 50],
+      "cooldown_ms": 2000,
+      "send_to_central": true,
+      "nota": "Punto rojo '×' junto a ZONA LAGO. Esta zona tiene demanda ×2.2 en eventos — la más crítica."
+    }
+  ]
+}

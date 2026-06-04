@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "guia-web",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["servidor_guia.py"],
+      "port": 8090
+    }
+  ]
+}

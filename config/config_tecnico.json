@@ -1,0 +1,36 @@
+{
+  "rol": "Técnico",
+  "monitor_idx": 0,
+  "monitor_left": 0,
+  "monitor_top": 0,
+  "server_host": "192.168.1.100",
+  "server_port": 8765,
+  "capture_interval": 0.8,
+  "hotkeys": {},
+  "regiones": [
+    {
+      "nombre": "explorador_archivos",
+      "tipo": "monitor",
+      "x": 0, "y": 60, "w": 400, "h": 600,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Columna izquierda del explorador con carpetas y archivos. OCR para leer nombres de archivos/carpetas visibles. Carpetas conocidas: ElectriCorp, Proyectos IPMV, Goncos GL, Subestación Norte."
+    },
+    {
+      "nombre": "contenido_documento",
+      "tipo": "monitor",
+      "x": 400, "y": 60, "w": 760, "h": 600,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Panel derecho: contenido del documento abierto. Al abrir una ficha técnica de transformador, aquí aparecen los datos: Grupo vectorial, Potencia, Valor de conversión, Sistema de enfriamiento."
+    },
+    {
+      "nombre": "nombre_documento_abierto",
+      "tipo": "monitor",
+      "x": 400, "y": 40, "w": 760, "h": 25,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Título/nombre del documento actualmente abierto para confirmar que es el correcto."
+    }
+  ]
+}

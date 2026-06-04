@@ -1,0 +1,164 @@
+{
+  "version": "2.1",
+  "descripcion": "Pipeline completo - Vientos sin Fronteras Fase 2 (con referencias UI reales)",
+  "pipeline": [
+
+    {
+      "id": "panel_identificar_transformador",
+      "etapa": "configuracion",
+      "rol": "Operario Panel",
+      "descripcion": "Leer el modelo del transformador en pantalla e informar al Técnico",
+      "depends_on": [],
+      "accion_sugerida": "En tu pantalla, sección 'TRANSFORMADOR', el campo metálico dice 'Modelo: TX-9D' (o el modelo que corresponda). Leer y comunicar el código exacto al Técnico (ej. TX-9D). También verificar que el indicador de SUBESTACIÓN está en rojo (inactiva) — es el punto rojo a la derecha del toggle.",
+      "criterios": { "dato_publicado": "modelo_transformador" }
+    },
+    {
+      "id": "aerogenerador_entrenar_ml",
+      "etapa": "configuracion",
+      "rol": "Operario Aerogenerador",
+      "descripcion": "Entrenar modelo ML con dos gestos y exportar. Tres paneles: 'Nombrar clase' / 'Entrenamiento' / 'Evaluación'",
+      "depends_on": [],
+      "accion_sugerida": "Interfaz de 3 paneles. IZQUIERDO (clases): 1) Escribir 'derecha' en 'Nombrar tu clase'. 2) Click 'Añadir muestras de la clase' → hacer gesto frente a cámara → tomar mínimo 7 fotos del mismo gesto → 'Cargar muestras'. 3) Click '+ Añadir otra clase' → nombrar 'izquierda' → repetir con gesto diferente (mínimo 7 fotos). CENTRAL (entrenamiento): parámetros por defecto (Épocas: 50, Aprendizaje: 0.1, Lote: 16) → click 'Realizar entrenamiento'. DERECHO (evaluación): click 'Exportar' (botón morado arriba). Aparece banner 'PASO 3: FINALIZAR ENTRENAMIENTO' → click ese botón. PASO 4: MOVER EL MOLINO aparece en la pantalla de control. Comunicar al Programador: qué gesto entrenaste para cada dirección.",
+      "criterios": { "dato_publicado": "ml_exportado" }
+    },
+
+    {
+      "id": "tecnico_buscar_especificaciones",
+      "etapa": "configuracion",
+      "rol": "Técnico",
+      "descripcion": "Navegar el explorador de archivos del juego para encontrar la ficha del modelo indicado por Panel",
+      "depends_on": ["panel_identificar_transformador"],
+      "accion_sugerida": "Tu pantalla es un explorador de archivos estilo Windows. Carpetas en el escritorio: Subestación Norte, Proyectos 1999, Compras Q1, ElectroCorp. Archivos sueltos: OC 4471-Sistema..., Notas internas.txt, Memo dirección.tx. Los documentos de transformadores están DENTRO de las carpetas (doble click para abrir carpeta, doble click para abrir documento). Buscar el que mencione el modelo recibido del Panel (ej. 'TX-9D'). El documento muestra: Modelo, Potencia (MVA), Relación de transformación (ej. 220 kV / 33 kV), Grupo vectorial (ej. Yz11), Sistema de enfriamiento (ONAN o ONAF). Comunicar los 4 datos al Programador.",
+      "criterios": { "dato_publicado": "specs_transformador" }
+    },
+
+    {
+      "id": "programador_configurar_transformador",
+      "etapa": "configuracion",
+      "rol": "Programador",
+      "descripcion": "Programar el bloque 'Transformador' con los 4 datos del Técnico usando los bloques de la categoría naranja/roja",
+      "depends_on": ["tecnico_buscar_especificaciones"],
+      "accion_sugerida": "Categoría 'Transformador' (bloque morado derecho). BLOQUE 1: 'Cambiar grupo vectorial [abc] a potencia [#] MVA' → ingresar el grupo vectorial exacto (ej. YZ11) y la potencia en MVA (ej. 100). BLOQUE 2: 'Ajustar valor de conversión [#] / [#] kV' → ingresar la RELACIÓN DE TRANSFORMACIÓN del fabricante: tensión primaria / tensión secundaria (ej. 220 / 33 para TX-9D). ESTOS SON LOS VOLTAJES REALES del transformador, no fracciones abstractas. Verificar que desaparece ERR de mal configurado. +2 puntos por configuración correcta.",
+      "criterios": { "dato_publicado": "transformador_configurado" }
+    },
+    {
+      "id": "programador_conectar_ml",
+      "etapa": "configuracion",
+      "rol": "Programador",
+      "descripcion": "Conectar el modelo ML al aerogenerador usando los bloques azules de ML: Gesto 1, Gesto 2, No reconocido",
+      "depends_on": ["aerogenerador_entrenar_ml", "programador_configurar_transformador"],
+      "accion_sugerida": "Categoría 'Aerogenerador' (bloque morado). Bloques ML disponibles: 'Entregar modelo', 'Gesto 1', 'Gesto 2', 'No reconocido'. Estructura: SI [Gesto 1] → 'Mover a la izquierda ▼'; SI [Gesto 2] → 'Mover a la derecha ▼'; SI [No reconocido] → no mover. Confirmar con Aerogenerador qué gesto entrenaron para cada dirección. Verificar que desaparece ERR 'modelo entrenado pero no conectado'.",
+      "criterios": { "dato_publicado": "ml_conectado" }
+    },
+    {
+      "id": "programador_activar_subestacion",
+      "etapa": "configuracion",
+      "rol": "Programador",
+      "descripcion": "Activar la subestación usando el bloque azul 'Activar ▼ la subestación'",
+      "depends_on": ["programador_conectar_ml"],
+      "accion_sugerida": "Categoría 'Subestación' (bloque morado derecho). Bloque: 'Activar ▼ la subestación'. Al ejecutar correctamente: el Panel verá el punto rojo de subestación cambiar a verde, la batería central del Distribuidor comenzará a subir, y el gráfico de energía del Panel mostrará kW > 0. +1 punto (único por partida). Comunicar al equipo que el sistema está activo.",
+      "criterios": { "dato_publicado": "subestacion_activa" }
+    },
+
+    {
+      "id": "aerogenerador_orientar_inicial",
+      "etapa": "funcionamiento",
+      "rol": "Operario Aerogenerador",
+      "descripcion": "Orientar el aerogenerador en la rosa de los vientos (panel derecho) según dirección informada por Panel",
+      "depends_on": ["programador_activar_subestacion"],
+      "accion_sugerida": "Tu pantalla derecha muestra una rosa de los vientos con N/NE/E/SE/S/SO/O/NO y la silueta del aerogenerador en el centro. Cuando Panel informe la dirección (ej. 'viento del Norte'): hacer el gesto configurado para girar hasta que el aerogenerador apunte hacia esa dirección. Las barras de confianza ML en la pantalla izquierda muestran si el sistema reconoce tu gesto. Objetivo: 0° de defasaje = 100% eficiencia = 200kW.",
+      "criterios": { "dato_publicado": "aerogenerador_orientado" }
+    },
+    {
+      "id": "distribuidor_configurar_sliders",
+      "etapa": "funcionamiento",
+      "rol": "Distribuidor",
+      "descripcion": "Configurar los 4 sliders de zona en el panel derecho para distribución inicial de energía",
+      "depends_on": ["programador_activar_subestacion"],
+      "accion_sugerida": "Panel derecho: 4 secciones (ZONA CENTRO, ZONA ESTE, ZONA OESTE, ZONA LAGO), cada una con slider azul y botón 'ACTIVAR GENERADOR'. La batería central (barras verticales izquierda) muestra el nivel actual. Distribución inicial recomendada proporcional a demanda: Centro≈14%, Este≈24%, Oeste≈24%, Lago≈38%. El punto rojo '×' junto al nombre de zona indica zona crítica — aumentar ese slider inmediatamente. Los 3 generadores de emergencia (GEN 1, GEN 2, GEN 3) están a la izquierda del mapa — reservarlos para emergencias.",
+      "criterios": { "dato_publicado": "sliders_configurados" }
+    },
+    {
+      "id": "panel_monitorear_viento_loop",
+      "etapa": "funcionamiento",
+      "rol": "Operario Panel",
+      "descripcion": "Monitorear la brújula 'DIRECCIÓN DEL VIENTO' en loop e informar cambios al Aerogenerador",
+      "depends_on": ["programador_activar_subestacion"],
+      "accion_sugerida": "La brújula muestra la dirección actual. 5 segundos antes de un cambio aparece una alerta ALR en el panel de mensajes (texto verde). Al ver esa alerta: leer la nueva dirección y avisar YA al Aerogenerador. Cambio cada 20-50s. Prioridad máxima: cada segundo con defasaje = energía perdida.",
+      "criterios": { "loop": true }
+    },
+    {
+      "id": "panel_monitorear_consumo_loop",
+      "etapa": "funcionamiento",
+      "rol": "Operario Panel",
+      "descripcion": "Monitorear la barra de consumo del transformador (sección TRANSFORMADOR) e informar al Programador",
+      "depends_on": ["programador_activar_subestacion"],
+      "accion_sugerida": "La barra de consumo está debajo del campo 'Modelo: TX-9D'. Si supera el 90%: avisar URGENTE al Programador para bajar el factor de conversión. Sistema ONAN (si el Técnico informó ese enfriamiento): 15s antes de quemarse. ONAF: 30s. Si consumo <70% estable: Programador puede subir el factor para más kW.",
+      "criterios": { "loop": true }
+    },
+    {
+      "id": "programador_ajustar_conversion_loop",
+      "etapa": "funcionamiento",
+      "rol": "Programador",
+      "descripcion": "Ajustar el bloque 'Ajustar valor de conversión [kV primario] / [kV secundario]' para controlar carga en picos",
+      "depends_on": ["programador_activar_subestacion"],
+      "accion_sugerida": "Bloque rojo: 'Ajustar valor de conversión [kV primario] / [kV secundario] kV'. El valor NOMINAL son los voltajes reales del transformador (ej. TX-9D = 220/33). Para REDUCIR carga en picos: bajar el kV secundario (ej. 220/25). Para AUMENTAR producción con carga baja: subir el kV secundario (ej. 220/40). ALR de pico inminente (5s): ajustar antes de que llegue. Cada transformador quemado = -5pts.",
+      "criterios": { "loop": true }
+    },
+    {
+      "id": "panel_monitorear_alertas_loop",
+      "etapa": "funcionamiento",
+      "rol": "Operario Panel",
+      "descripcion": "Leer el panel de mensajes (texto verde) con códigos ALR-xx / ERR-xx e informar al Técnico",
+      "depends_on": ["programador_activar_subestacion"],
+      "accion_sugerida": "El panel de alertas (fondo verde oscuro, texto verde claro) muestra códigos como 'ALR-00', 'ERR-04'. Comunicar el código EXACTO al Técnico. Son acumulativas mientras la condición persiste. Ver alertas_ref.json para respuestas rápidas si el Técnico no está disponible.",
+      "criterios": { "loop": true }
+    },
+    {
+      "id": "tecnico_resolver_alertas_loop",
+      "etapa": "funcionamiento",
+      "rol": "Técnico",
+      "descripcion": "Interpretar cada código de alerta y comunicar la acción correctiva al rol responsable",
+      "depends_on": ["panel_monitorear_alertas_loop"],
+      "accion_sugerida": "Consultar alertas_ref.json con el código recibido. En tu explorador de archivos también puede haber un documento 'Notas Internas.txt' con información sobre alertas. Comunicar significado y acción al rol indicado. Ante cualquier ERR de transformador: buscar rápido la ficha del nuevo modelo.",
+      "criterios": { "loop": true }
+    },
+    {
+      "id": "distribuidor_gestionar_zonas_loop",
+      "etapa": "funcionamiento",
+      "rol": "Distribuidor",
+      "descripcion": "Redistribuir sliders ante eventos de consumo y activar generadores de emergencia si zona cae a Crítico",
+      "depends_on": ["distribuidor_configurar_sliders"],
+      "accion_sugerida": "El punto rojo '×' junto a un nombre de zona indica zona crítica. El mapa muestra el estado visual: zonas iluminadas (amarillo/verde brillante) vs apagadas. En eventos: Lago puede llegar a 40×2.2=88 u/s sola. Mover slider de esa zona. Si la batería no alcanza: click 'ACTIVAR GENERADOR' en la zona crítica (usa uno de los 3 disponibles). Reservar al menos 1 generador para los últimos 2 minutos. Meta: 4 zonas iluminadas al final = +15pts.",
+      "criterios": { "loop": true }
+    },
+
+    {
+      "id": "panel_reemplazar_transformador",
+      "etapa": "falla",
+      "rol": "Operario Panel",
+      "descripcion": "Al ver ERR de transformador quemado: click en 'Reemplazar transformador' e informar nuevo modelo al Técnico",
+      "depends_on": ["panel_monitorear_alertas_loop"],
+      "accion_sugerida": "En sección TRANSFORMADOR: click en el botón morado 'Reemplazar transformador'. El campo 'Modelo: TX-9D' cambiará a un nuevo código. Leer y comunicar inmediatamente el nuevo modelo al Técnico. -5pts por quema. Actuar en segundos: sin subestación las zonas se degradan 8%/s.",
+      "criterios": { "dato_publicado": "nuevo_modelo_transformador" }
+    },
+    {
+      "id": "tecnico_buscar_nuevo_transformador",
+      "etapa": "falla",
+      "rol": "Técnico",
+      "descripcion": "Buscar en el explorador la ficha del nuevo modelo e informar los 4 datos al Programador",
+      "depends_on": ["panel_reemplazar_transformador"],
+      "accion_sugerida": "Misma navegación que al inicio pero con el nuevo código de modelo. Si ya exploraste las carpetas conoces la estructura — ir directo a la carpeta que corresponde. Prioridad máxima: Programador está esperando para reactivar el sistema.",
+      "criterios": { "dato_publicado": "specs_nuevo_transformador" }
+    },
+    {
+      "id": "programador_reconfigurar_post_falla",
+      "etapa": "falla",
+      "rol": "Programador",
+      "descripcion": "Reconfigurar bloques Transformador con nuevos datos y reactivar bloque Subestación",
+      "depends_on": ["tecnico_buscar_nuevo_transformador"],
+      "accion_sugerida": "Mismo proceso que configuración inicial: 1) 'Cambiar grupo vectorial [abc] a potencia [#] MVA' con los nuevos datos del Técnico. 2) 'Ajustar valor de conversión [kV primario] / [kV secundario] kV' con la relación de transformación del nuevo modelo. 3) 'Activar la subestación'. +2pts por configuración correcta. Recordar ajustar el kV secundario si hay picos activos al momento de reactivar.",
+      "criterios": { "dato_publicado": "sistema_reactivado" }
+    }
+  ]
+}

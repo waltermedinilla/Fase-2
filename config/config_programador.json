@@ -1,0 +1,62 @@
+{
+  "rol": "Programador",
+  "monitor_idx": 0,
+  "monitor_left": 0,
+  "monitor_top": 0,
+  "server_host": "192.168.1.100",
+  "server_port": 8765,
+  "capture_interval": 0.5,
+  "hotkeys": {},
+  "regiones": [
+    {
+      "nombre": "area_bloques_activos",
+      "tipo": "monitor",
+      "x": 0, "y": 80, "w": 600, "h": 580,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Área negra izquierda donde están los bloques ensamblados. OCR para leer los valores actuales de los bloques (ej. valor de conversión actual)."
+    },
+    {
+      "nombre": "paleta_bloques",
+      "tipo": "monitor",
+      "x": 600, "y": 80, "w": 560, "h": 580,
+      "ocr_lang": "spa",
+      "send_to_central": false,
+      "nota": "Panel derecho con categorías: Aerogenerador (morado), Transformador (morado), Subestación (morado). Bloques disponibles para arrastrar."
+    },
+    {
+      "nombre": "bloque_conversion",
+      "tipo": "monitor",
+      "x": 0, "y": 300, "w": 400, "h": 50,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Bloque rojo 'Ajustar valor de conversión [#]/[#]'. Monitorear el valor actual para reportar a Central. Ajustar coordenadas al bloque real."
+    },
+    {
+      "nombre": "estado_transformador_activo",
+      "tipo": "trigger",
+      "x": 0, "y": 350, "w": 400, "h": 40,
+      "trigger_type": "ocr",
+      "texto_target": "Transformador está activo",
+      "cooldown_ms": 5000,
+      "send_to_central": true,
+      "nota": "Detecta el bloque condicional 'Transformador está activo' — confirma que el transformador fue configurado correctamente."
+    },
+    {
+      "nombre": "puntos_actuales",
+      "tipo": "monitor",
+      "x": 900, "y": 5, "w": 120, "h": 35,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Contador de puntos en la barra superior ('# pts'). Útil para confirmar +2pts por configuración correcta."
+    },
+    {
+      "nombre": "tiempo_restante",
+      "tipo": "monitor",
+      "x": 1060, "y": 5, "w": 100, "h": 35,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Contador de tiempo restante (formato MM:SS) en la barra superior."
+    }
+  ]
+}

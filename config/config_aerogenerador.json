@@ -1,0 +1,54 @@
+{
+  "rol": "Operario Aerogenerador",
+  "monitor_idx": 0,
+  "monitor_left": 0,
+  "monitor_top": 0,
+  "server_host": "192.168.1.100",
+  "server_port": 8765,
+  "capture_interval": 0.5,
+  "hotkeys": {},
+  "regiones": [
+    {
+      "nombre": "camara_ml",
+      "tipo": "monitor",
+      "x": 0, "y": 100, "w": 560, "h": 380,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Mitad izquierda: feed de cámara + barras de reconocimiento ML ('derecha X%', 'izquierda X%'). Captura para ver nivel de confianza del modelo."
+    },
+    {
+      "nombre": "nivel_reconocimiento_derecha",
+      "tipo": "monitor",
+      "x": 0, "y": 440, "w": 560, "h": 30,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Barra de % de reconocimiento para clase 'derecha'. OCR o color_detect para leer el porcentaje."
+    },
+    {
+      "nombre": "nivel_reconocimiento_izquierda",
+      "tipo": "monitor",
+      "x": 0, "y": 480, "w": 560, "h": 30,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Barra de % de reconocimiento para clase 'izquierda'."
+    },
+    {
+      "nombre": "rosa_vientos_aerogenerador",
+      "tipo": "monitor",
+      "x": 560, "y": 100, "w": 560, "h": 480,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Mitad derecha: rosa de los vientos con N/NE/E/SE/S/SO/O/NO y silueta del aerogenerador. Monitorear orientación actual."
+    },
+    {
+      "nombre": "paso_entrenamiento",
+      "tipo": "trigger",
+      "x": 0, "y": 60, "w": 800, "h": 40,
+      "trigger_type": "ocr",
+      "texto_target": "FINALIZAR ENTRENAMIENTO",
+      "cooldown_ms": 5000,
+      "send_to_central": true,
+      "nota": "Detecta cuando aparece el banner 'PASO 3: FINALIZAR ENTRENAMIENTO' — indica que el modelo está listo para exportar."
+    }
+  ]
+}

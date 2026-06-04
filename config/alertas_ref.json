@@ -1,0 +1,83 @@
+{
+  "descripcion": "Referencia de alertas del sistema - Vientos sin Fronteras Fase 2",
+  "nota": "El Panel ve el código (ALR-xx / ERR-xx) y lo informa al Técnico. El Técnico consulta esta tabla y comunica la acción al rol responsable.",
+  "alertas": [
+    {
+      "prefijo": "ALR",
+      "tipo": "Informativa",
+      "descripcion": "Próximo cambio de dirección del viento (5 segundos de aviso)",
+      "rol_que_actua": "Operario Aerogenerador",
+      "accion": "Prepararse para reorientar el aerogenerador. El Panel informará la nueva dirección. Objetivo: llegar a 0° de defasaje para mantener 100% de eficiencia (200kW)."
+    },
+    {
+      "prefijo": "ALR",
+      "tipo": "Informativa",
+      "descripcion": "Próximo pico de energía (5 segundos de aviso)",
+      "rol_que_actua": "Programador",
+      "accion": "Bajar el factor de conversión del transformador a 0.7-0.8 ANTES de que llegue el pico. El pico suma +150kW durante 15-25s y puede quemar el transformador si el factor queda en 1.0."
+    },
+    {
+      "prefijo": "ALR",
+      "tipo": "Informativa",
+      "descripcion": "Carga del transformador mayor al 90%",
+      "rol_que_actua": "Programador / Operario Aerogenerador",
+      "accion": "URGENTE. Programador: bajar factor de conversión. Alternativa: Aerogenerador reorientar a ±45° para bajar eficiencia a 85% y reducir kW generados. ONAN se quema en 15s, ONAF en 30s de sobrecarga."
+    },
+    {
+      "prefijo": "ALR",
+      "tipo": "Informativa",
+      "descripcion": "Una zona en estado crítico o sin energía",
+      "rol_que_actua": "Distribuidor de energía",
+      "accion": "Redistribuir sliders para aumentar % de la zona afectada. Si la batería no alcanza: activar generador de emergencia en esa zona (90% de la demanda durante 30s). Solo hay 3 generadores por partida."
+    },
+    {
+      "prefijo": "ALR",
+      "tipo": "Informativa",
+      "descripcion": "El Aerogenerador todavía no entrenó el modelo de ML",
+      "rol_que_actua": "Operario Aerogenerador",
+      "accion": "Iniciar entrenamiento del modelo cuanto antes. Sin ML conectado la eficiencia es 0% y no se genera energía, independientemente de la orientación."
+    },
+    {
+      "prefijo": "ERR",
+      "tipo": "Error",
+      "descripcion": "Transformador quemado",
+      "rol_que_actua": "Operario Panel + Programador",
+      "accion": "Panel: reemplazar el transformador en la UI e informar el nuevo modelo al Técnico. Programador: esperar los datos del Técnico, configurar el nuevo transformador (+2pts) y reactivar la subestación. Penalización: -5pts."
+    },
+    {
+      "prefijo": "ERR",
+      "tipo": "Error",
+      "descripcion": "Subestación inactiva o con falla",
+      "rol_que_actua": "Programador",
+      "accion": "Activar la subestación. Sin subestación activa no se convierte energía, la batería se vacía y las zonas empiezan a degradarse 8% por segundo."
+    },
+    {
+      "prefijo": "ERR",
+      "tipo": "Error",
+      "descripcion": "Transformador no configurado o mal configurado (y el aerogenerador está generando energía)",
+      "rol_que_actua": "Programador",
+      "accion": "Configurar correctamente el transformador con los 4 datos (grupo vectorial, potencia, valor de conversión, sistema de enfriamiento). Verificar con el Técnico que los valores son los correctos para el modelo activo."
+    },
+    {
+      "prefijo": "ERR",
+      "tipo": "Error",
+      "descripcion": "Modelo de ML entrenado pero no conectado al aerogenerador",
+      "rol_que_actua": "Programador",
+      "accion": "Programar el bloque de machine learning para que el aerogenerador use el modelo entrenado. Confirmar con el Aerogenerador qué clase = izquierda y qué clase = derecha."
+    },
+    {
+      "prefijo": "ERR",
+      "tipo": "Error",
+      "descripcion": "Transformador configurado correctamente pero la subestación está inactiva",
+      "rol_que_actua": "Programador",
+      "accion": "Activar la subestación. El transformador está ok, solo falta este paso para que comience la generación de energía (+1pt al activar)."
+    },
+    {
+      "prefijo": "ERR",
+      "tipo": "Error",
+      "descripcion": "Intermitencia energética mayor a 1 minuto en una zona",
+      "rol_que_actua": "Distribuidor de energía",
+      "accion": "Redistribuir energía priorizando la zona afectada. Si no alcanza la batería: activar generador de emergencia. Recordar que solo hay 3 generadores por partida y no se reponen."
+    }
+  ]
+}

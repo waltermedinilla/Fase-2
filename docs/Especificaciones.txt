@@ -1,0 +1,388 @@
+ESPECIFICACIONES DEL DESAFÍO — "Vientos sin fronteras", Fase 2
+Copa Robótica Educabot 2026
+
+Basado en el documento oficial "archivo_config.pdf" (24 páginas)
+y el video promocional del desafío.
+
+================================================================================
+1. INTRODUCCIÓN
+================================================================================
+
+Desafío colaborativo en tiempo real donde los equipos deben poner en
+funcionamiento una central de energía eólica. A través de un videojuego, los
+participantes programan, configuran y operan una planta eólica que alimenta una
+ciudad.
+
+Objetivo: Recolectar la mayor cantidad de energía posible dentro del tiempo
+asignado y mantener iluminada la ciudad, resolviendo problemas en tiempo real
+y comunicándose de manera efectiva.
+
+================================================================================
+2. DINÁMICA DEL DESAFÍO
+================================================================================
+
+- Duración: 15 minutos por partida. En pantalla se visualiza la cuenta
+  regresiva.
+- Participantes múltiples conectados en una sala de espera donde se ven todos
+  los participantes antes de iniciar.
+- El primer participante que ingresa es el host, encargado de iniciar la
+  partida. El tiempo comienza a contar desde que se inicia la partida.
+- Si el host se desconecta, el poder de host pasa automáticamente a otro
+  usuario conectado.
+- Se recomienda que cada participante ingrese desde un dispositivo diferente.
+- Se recomienda una llamada o estar en el mismo espacio para comunicación.
+
+2.1 Cambio de roles
+- Durante la partida se pueden intercambiar roles o ingresar como espectador.
+- Si un rol ya tiene un jugador asignado, se puede ingresar como espectador
+  y solicitar el mando.
+
+2.2 Reconexión
+- Si un jugador pierde conexión, su rol queda reservado 90 segundos mientras
+  intenta reconectar.
+- Pasados los 90 segundos, el rol queda libre para cualquier jugador.
+
+2.3 Flujo del desafío (3 etapas)
+
+Etapa: Configuración (sistema no genera energía)
+  - Aerogenerador: Programar el modelo de ML para mover el aerogenerador.
+    Informar al programador cuando el modelo esté listo.
+  - Panel de control: Informar modelo del transformador al técnico.
+  - Programador: Informar al técnico cuáles son los datos requeridos del
+    transformador.
+  - Técnico: Buscar el modelo del transformador y entregar la información
+    solicitada por el programador.
+  - Programador: Programar los bloques para configurar el transformador, la
+    subestación y el aerogenerador (cuando el modelo esté listo).
+
+Etapa: Funcionamiento (sistema comienza a generar energía)
+  - Panel de control: Informar dirección del viento al operario del
+    aerogenerador.
+  - Aerogenerador: Orientar el aerogenerador hacia la dirección informada.
+  - Panel de control: Visualizar consumo del transformador e informar si se
+    puede subir el consumo o hay sobrecarga.
+  - Programador: Ajustar valor de conversión para entregar más o menos
+    potencia del transformador.
+  - Panel de control: Visualizar mensajes de alerta e informar al técnico.
+  - Técnico: Buscar el mensaje de alerta e informar su significado.
+  - Distribuidor: Distribuir energía disponible, intentando iluminar todas
+    las zonas de la ciudad.
+
+Etapa: Falla (transformador quemado, no se genera energía)
+  - Panel de control: Reemplazar transformador e informar el modelo al
+    técnico.
+  - Técnico: Buscar el modelo del transformador y entregar la información
+    al programador.
+  - Programador: Programar los bloques para configurar el transformador y
+    la subestación.
+
+================================================================================
+3. ROLES
+================================================================================
+
+3.1 Operario del panel de control
+Encargado de coordinar al equipo. En su pantalla visualiza mucha información
+que debe comunicar.
+
+Tareas:
+  - Identificar el modelo del transformador e informar al técnico.
+  - Visualizar la dirección del viento e informar al operario del
+    aerogenerador.
+  - Visualizar mensajes de alerta e informar al técnico.
+  - Visualizar la cantidad de energía generada e informar al distribuidor.
+  - Visualizar el consumo del transformador e informar al programador cuando
+    hay sobrecarga o cuando se puede aumentar el consumo.
+  - Reemplazar el transformador si se daña e informar el modelo al técnico.
+
+3.2 Operario del aerogenerador
+Encargado de entrenar el modelo de ML y controlar la orientación de los
+aerogeneradores usando gestos de la mano.
+
+Posee dos pantallas: Entrenamiento y Control.
+
+3.2.1 Entrenamiento (pasos):
+  1. Nombrar la clase (ej. "izquierda" o "derecha").
+  2. Hacer click en "añadir muestras de la clase".
+  3. Colocar una mano frente a la cámara haciendo un gesto.
+  4. Tomar entre 3 y 4 fotos del gesto (el mismo gesto).
+  5. Hacer click en "cargar muestras".
+  6. Hacer click en "Añadir otra clase".
+  7. Nombrar la segunda clase (la opuesta a la anterior).
+  8. Hacer click en "añadir muestras de la clase".
+  9. Colocar una mano haciendo un gesto diferente al anterior.
+  10. Tomar entre 3 y 4 fotos.
+  11. Hacer click en "cargar muestras".
+  12. Hacer click en "realizar entrenamiento".
+  13. En "evaluar modelo", hacer click en "activar la cámara".
+  14. Verificar que el modelo reconoce los gestos correctamente.
+  15. Hacer click en "exportar" modelo para volver al juego.
+
+3.2.2 Control
+- Verificar que los gestos se reconocen correctamente y finalizar el
+  entrenamiento para que el programador pueda programar el movimiento del
+  aerogenerador.
+- El aerogenerador NO se moverá hasta que el programador lo configure.
+
+Tareas:
+  - Entrenar el modelo de ML con dos gestos de la mano y exportar el modelo.
+  - Verificar que las clases se reconocen correctamente y finalizar el
+    entrenamiento.
+  - Indicar al programador la orientación de cada clase (izquierda/derecha)
+    y esperar hasta que esté programado.
+  - Mover el aerogenerador a la orientación informada por el panel de control.
+
+3.3 Técnico especialista
+Encargado de buscar información técnica y brindar los datos necesarios.
+La información se encuentra dentro de documentos y carpetas. Los archivos se
+abren con doble click.
+
+Tareas:
+  - Buscar el documento con el modelo del transformador indicado por el panel
+    de control.
+  - Buscar dentro del documento la información requerida por el programador
+    para configurar el transformador (Grupo vectorial, Potencia, Valor de
+    conversión, Sistema de enfriamiento).
+  - Buscar los mensajes de alerta informados por el panel de control.
+
+3.4 Programador
+Encargado de programar y configurar el aerogenerador, el transformador y la
+subestación.
+
+Tareas:
+  - Informar al técnico los datos necesarios para configurar el transformador.
+  - Programar el transformador con los datos informados por el técnico.
+  - Programar el movimiento del aerogenerador con el modelo de ML.
+  - Programar la subestación.
+  - Ajustar el nivel de potencia del transformador según el consumo informado
+    por el panel de control.
+  - Reconfigurar el transformador y la subestación en caso de falla.
+
+3.5 Distribuidor de energía
+Encargado de distribuir la energía generada a las distintas zonas de la ciudad,
+intentando mantener todas iluminadas.
+
+Cada generador dura 30 segundos y aporta 90% de la demanda de la zona durante
+ese tiempo, además de la energía que llega por la batería. Los generadores no
+se reponen durante la partida.
+
+Tareas:
+  - Distribuir la energía almacenada en las diferentes zonas.
+  - Activar generadores de emergencia si no logra cubrir la demanda.
+  - Informar en caso de falta de energía para cubrir la demanda.
+  - Intentar mantener todas las zonas iluminadas al finalizar la partida.
+
+================================================================================
+4. ELEMENTOS DEL JUEGO
+================================================================================
+
+4.1 Viento
+- 8 direcciones posibles: N, NE, E, SE, S, SO, O, NO.
+- Visualizable por el operario del panel de control.
+- Cambia cada 20 a 50 segundos.
+- Al cambiar, nunca repite la dirección actual.
+- 5 segundos antes de cada cambio se dispara una alerta visible en el panel.
+
+4.2 Aerogenerador
+
+4.2.1 Eficiencia (según orientación respecto al viento):
+  Defasaje          Eficiencia
+  0 (alineado)      100%
+  ±45° (1 pos)      85%
+  ±90° (2 pos)      60%
+  ±135° (3 pos)     30%
+  180° (opuesto)    0%
+
+Si el modelo de ML no está conectado, la eficiencia es 0% sin importar la
+orientación.
+
+4.2.2 Energía generada:
+  kW generados = 200 × (eficiencia / 100) + bonus de pico
+  - Base: 200 kW a 100% de eficiencia.
+  - Durante pico de energía: +150 kW adicionales.
+
+4.3 Transformador
+
+4.3.1 Configuración
+- Hay 7 modelos diferentes de transformadores, cada uno con especificaciones
+  particulares que el técnico puede visualizar.
+- Al iniciar la partida se elige al azar uno de los modelos.
+- Solo el panel de control puede ver el modelo del transformador.
+- Datos de cada modelo:
+  · Modelo
+  · Grupo vectorial
+  · Potencia
+  · Valor de conversión
+  · Sistema de enfriamiento
+- El programador debe indicar qué valores necesita para configurarlo.
+- Si el transformador no está correctamente configurado se dispara una alerta.
+
+4.3.2 Conversión y consumo
+- Factor = 1.0: Valor de conversión indicado por el fabricante.
+- Factor > 1.0: Más kW convertidos, pero más carga en el transformador.
+- Factor < 1.0: Menos kW convertidos, pero más seguridad frente a picos.
+- Durante picos de energía, es necesario ajustar el valor de conversión para
+  evitar quemar el transformador.
+
+4.3.3 Sobrecarga
+- El panel de control visualiza el % de consumo del transformador.
+- Sobrecarga: cuando el transformador está por encima del 100% de consumo.
+- Sistemas de enfriamiento:
+  · ONAN: 15 segundos de sobrecarga antes de quemarse.
+  · ONAF: 30 segundos de sobrecarga antes de quemarse.
+- Alerta al superar el 90% de consumo.
+- Si la sobrecarga se mantiene más del tiempo soportado, el transformador se
+  quema y el panel de control debe reemplazarlo.
+
+4.4 Picos de energía
+- Una vez que la energía empezó a fluir por primera vez, el sistema agenda
+  picos cada 30 a 90 segundos.
+- Cada pico dura 15 a 25 segundos.
+- Suma +150 kW a la generación del aerogenerador.
+- Si el programador no baja el factor de conversión durante un pico, la carga
+  del transformador puede superar fácilmente el 100%.
+
+4.5 Subestación
+- Se activa cuando el programador la programa correctamente.
+- Si la configuración del transformador es correcta, la subestación está
+  activa y el aerogenerador está orientado, comienza a generarse energía.
+- kW convertidos = transformador configurado + conversión ajustada +
+  subestación activa + aerogenerador orientado.
+- A partir de ese momento comienzan los picos de energía.
+- Si la subestación deja de funcionar se dispara una alerta.
+
+4.6 Batería central
+- Visible en el panel del distribuidor de energía.
+- Capacidad máxima: 100 unidades.
+- Mientras la subestación está activa y hay kW convertidos, la batería se
+  llena a razón de: kW convertidos × 0.005 unidades por segundo.
+  Ej: 200 kW → 10 unidades/segundo.
+- La batería se descarga para cubrir la demanda total de las zonas.
+- El gasto energético no puede exceder la capacidad de la batería.
+
+4.7 Zonas
+
+4.7.1 Tipos de zonas (4 zonas):
+  Zona    Demanda base  Evento  Multiplicador
+  Centro  15            No      -
+  Este    25            Sí      ×1.6
+  Oeste   25            Sí      ×1.6
+  Lago    40            Sí      ×2.2
+  Demanda total base: 105 unidades/segundo (10.5 unidades de batería/segundo)
+
+4.7.2 Distribución de energía (por segundo):
+  1. Se calcula la demanda total (sumando las 4 zonas con multiplicadores).
+  2. La energía disponible de la batería se reparte entre las zonas según los
+     sliders configurados por el distribuidor.
+  3. Se calcula el % de demanda cubierta de la zona.
+  El slider de una zona define el % de energía total que recibe esa zona.
+  Entre los 4 sliders se reparte el 100% de la energía disponible.
+
+4.7.3 Estados visuales de zona:
+  Estado         Condición
+  Iluminada      Demanda cubierta ≥ 85%
+  Evento activo  Zona con evento y cobertura < 85%
+  Parcial        Demanda entre 30% y 85%
+  Crítica        Demanda entre 1% y 30%
+  Sin energía    Demanda 0%
+
+  Si la subestación cae o la batería no alcanza, la cobertura se degrada
+  8 puntos porcentuales por segundo hasta llegar a 0.
+
+4.7.4 Eventos
+- Arrancan una vez que la subestación está activa por primera vez.
+- Durante un evento, la demanda de la zona multiplica su factor.
+- Cada zona tiene su propio temporizador de eventos independiente.
+- Se dan cada 30 a 90 segundos y duran entre 20 y 45 segundos.
+
+4.7.5 Generadores de emergencia
+- 3 generadores disponibles por partida.
+- Se activan en una zona específica (siempre que la subestación esté activa).
+- Cada generador: 90% de la demanda de la zona, dura 30 segundos.
+- Una zona solo puede tener un generador activo a la vez.
+- NO se reponen durante la partida.
+
+================================================================================
+5. ALERTAS DEL SISTEMA
+================================================================================
+
+El panel de control ve el código de alerta (ej. ERR-04) y debe informar al
+técnico para conocer su significado.
+
+Prefijo ALR (Informativa):
+  Código    Descripción                          Acción
+  ALR-xx   Próximo cambio de viento             Aerogenerador prepararse
+           (5 segundos de aviso)                 para reorientar
+  ALR-xx   Próximo pico de energía              Programador prepararse para
+           (5 segundos de aviso)                 ajustar valor de conversión
+  ALR-xx   Carga del transformador > 90%        Programador ajustar conversión
+                                                o Aerogenerador reducir
+                                                eficiencia
+  ALR-xx   Zona en estado crítico o sin energía Distribuidor redistribuir o
+                                                activar generador emergencia
+  ALR-xx   Aerogenerador no entrenó modelo      Aerogenerador entrenar ML
+
+Prefijo ERR (Error):
+  Código    Descripción                          Acción
+  ERR-xx   Transformador quemado                Panel reemplazar e informar
+                                                modelo; Programador configurar
+                                                y reactivar subestación
+  ERR-xx   Subestación inactiva o con falla     Programador activar subestación
+  ERR-xx   Transformador mal configurado        Programador configurar
+           (y molino genera energía)             transformador
+  ERR-xx   Modelo entrenado pero no conectado   Programador programar bloque
+                                                ML para mover aerogenerador
+  ERR-xx   Transformador OK pero subestación    Programador activar subestación
+           inactiva
+  ERR-xx   Intermitencia energética > 1 minuto  Distribuidor redistribuir o
+           en una zona                           activar generador emergencia
+
+Las alertas son acumulativas mientras la condición persiste. Desaparecen
+cuando la situación se revierte.
+
+================================================================================
+6. SISTEMA DE PUNTAJE
+================================================================================
+
+El puntaje se visualiza en tiempo real. Al finalizar el partido se muestra
+el puntaje final.
+
+6.1 Bonificaciones
+  Evento                              Puntaje     Detalle
+  Configurar correctamente            +2 pts      Cada vez que se configure
+    el transformador                               un nuevo transformador
+  Activar la subestación              +1 pt       Una sola vez por partida
+                                                  (al convertir ≥1 kW)
+  Generación de energía               +1 pt c/    Continuo, independiente del
+                                      1000 kW     estado de la subestación
+  Sostener zonas iluminadas           +1 pt c/    Continuo mientras la
+                                      1000 unid.  subestación está activa
+  Ciudad completamente iluminada      +15 pts     Si al finalizar las 4 zonas
+    al finalizar                                  están "iluminada"
+
+6.2 Penalizaciones
+  Evento                              Puntaje     Detalle
+  Transformador quemado               -5 pts      Cada vez que ocurre
+  Zona sin energía (desde 1ra         -1 pt c/    Continuo mientras zona
+    activación subestación)            30 seg      esté < 85%
+  Zona no iluminada al finalizar      -3 pts c/u  Por cada zona no "iluminada"
+                                                  al finalizar
+
+Si un equipo finaliza con puntaje negativo, el puntaje final es 0.
+
+================================================================================
+7. ESTRUCTURA DEL DESAFÍO
+================================================================================
+
+Cada equipo tiene:
+- 1 partido de práctica (no acumula puntaje)
+- 3 partidos que acumulan puntaje
+
+  Partido práctica  1ra partida    2da partida    3ra partida
+  No acumula        Suma puntaje   Suma puntaje   Suma puntaje
+
+Ejemplo:
+  Práctica: 50 pts
+  1ra:      75 pts
+  2da:     105 pts
+  3ra:     145 pts
+  Puntaje final: 325 pts

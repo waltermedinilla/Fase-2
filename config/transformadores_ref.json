@@ -1,0 +1,75 @@
+{
+  "descripcion": "Referencia de modelos de transformadores - Vientos sin Fronteras Fase 2",
+  "fuente": "Datos extraídos del video promocional oficial y documentos del juego",
+  "nota_programador": "El bloque 'Ajustar valor de conversión [X] / [Y] kV' toma la RELACIÓN DE TRANSFORMACIÓN real: X = tensión primaria en kV, Y = tensión secundaria en kV. Para el TX-9D: 220 / 33. Durante picos: bajar Y para reducir carga (ej. 220/25). Con carga baja: subir Y para más producción (ej. 220/40).",
+  "modelos": [
+    {
+      "modelo": "TX-9D",
+      "fabricante": "WEG",
+      "documento_tecnico": "OC 3712 – WEG Equipamientos.doc",
+      "carpeta_tecnico": "Subestación Norte",
+      "potencia_mva": 100,
+      "tension_primaria_kv": 220,
+      "tension_secundaria_kv": 33,
+      "grupo_vectorial": "Yz11",
+      "sistema_enfriamiento": "ONAF",
+      "tiempo_sobrecarga_seg": 30,
+      "norma": "IEC 60076-1",
+      "bloque_grupo_vectorial": "YZ11",
+      "bloque_potencia_mva": 100,
+      "bloque_conversion": "220 / 33",
+      "confirmado_por": "video_oficial"
+    },
+    {
+      "modelo": "desconocido_2",
+      "fabricante": "Hitachi",
+      "documento_tecnico": "OC 2847 – Hitachi...",
+      "carpeta_tecnico": "Subestación Norte",
+      "potencia_mva": null,
+      "tension_primaria_kv": null,
+      "tension_secundaria_kv": null,
+      "grupo_vectorial": null,
+      "sistema_enfriamiento": null,
+      "nota": "Fabricante confirmado por video. Datos específicos a completar durante la competencia."
+    },
+    {
+      "modelo": "desconocido_3",
+      "fabricante": "ABB",
+      "documento_tecnico": "OC 3102 – ABB Transf.doc",
+      "carpeta_tecnico": "Subestación Norte",
+      "potencia_mva": null,
+      "tension_primaria_kv": null,
+      "tension_secundaria_kv": null,
+      "grupo_vectorial": null,
+      "sistema_enfriamiento": null,
+      "nota": "Fabricante confirmado por video. Datos específicos a completar durante la competencia."
+    },
+    {
+      "modelo": "desconocido_4",
+      "fabricante": "Hitachi",
+      "documento_tecnico": "OC 2951 – Hitachi...",
+      "carpeta_tecnico": "Subestación Norte",
+      "potencia_mva": null,
+      "tension_primaria_kv": null,
+      "tension_secundaria_kv": null,
+      "grupo_vectorial": null,
+      "sistema_enfriamiento": null,
+      "nota": "Fabricante confirmado por video. Datos específicos a completar durante la competencia."
+    }
+  ],
+  "carpetas_tecnico": {
+    "descripcion": "Estructura real del escritorio del Técnico Especialista",
+    "carpetas": [
+      "Subestación Norte",
+      "Proyectos 1999",
+      "Compras Q1",
+      "ElectroCorp"
+    ],
+    "documentos_escritorio": [
+      "OC 4471 – Sistema...",
+      "Notas internas.txt",
+      "Memo dirección.tx"
+    ],
+    "nota": "Los documentos de transformadores están DENTRO de las carpetas. Abrir con doble click."
+  }
+}

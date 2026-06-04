@@ -1,0 +1,63 @@
+{
+  "rol": "Operario Panel",
+  "monitor_idx": 0,
+  "monitor_left": 0,
+  "monitor_top": 0,
+  "server_host": "192.168.1.100",
+  "server_port": 8765,
+  "capture_interval": 0.5,
+  "hotkeys": {},
+  "regiones": [
+    {
+      "nombre": "modelo_transformador",
+      "tipo": "monitor",
+      "x": 280, "y": 420, "w": 280, "h": 35,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Campo metálico gris que muestra 'Modelo: TX-9D'. Ajustar coords al área del texto del modelo."
+    },
+    {
+      "nombre": "consumo_transformador",
+      "tipo": "monitor",
+      "x": 280, "y": 460, "w": 280, "h": 20,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Barra de consumo debajo del modelo. Puede requerir color_detect para el % de relleno."
+    },
+    {
+      "nombre": "alertas_panel",
+      "tipo": "monitor",
+      "x": 560, "y": 380, "w": 300, "h": 120,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Panel de mensajes verde oscuro con texto verde (ALR-xx / ERR-xx). Monitorear cambios."
+    },
+    {
+      "nombre": "estado_subestacion",
+      "tipo": "trigger",
+      "x": 840, "y": 390, "w": 20, "h": 20,
+      "trigger_type": "color",
+      "color_target": [200, 50, 50],
+      "trigger_threshold": 0.3,
+      "cooldown_ms": 3000,
+      "send_to_central": true,
+      "nota": "Punto indicador de subestación. Rojo = inactiva, Verde = activa. Ajustar color_target según la UI real."
+    },
+    {
+      "nombre": "energia_generada",
+      "tipo": "monitor",
+      "x": 560, "y": 160, "w": 560, "h": 200,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Gráfico 'ENERGÍA GENERADA (kW)'. Útil para confirmar que el sistema está generando."
+    },
+    {
+      "nombre": "direccion_viento",
+      "tipo": "monitor",
+      "x": 120, "y": 160, "w": 280, "h": 280,
+      "ocr_lang": "spa",
+      "send_to_central": true,
+      "nota": "Brújula 'DIRECCIÓN DEL VIENTO'. La aguja roja indica la dirección actual."
+    }
+  ]
+}
